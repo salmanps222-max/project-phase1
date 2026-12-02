@@ -1,0 +1,646 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Dashboard | Notes Hub</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: #f7f5fc;
+    color: #302747;
+}
+
+.container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 250px;
+    background: linear-gradient(180deg, #35205f, #6540b6);
+    color: white;
+    padding: 25px 18px;
+    position: fixed;
+    height: 100vh;
+    overflow-y: auto;
+    z-index: 10;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    margin: 0 10px 35px;
+}
+
+.logo span {
+    color: #d9c6ff;
+}
+
+.menu-title {
+    color: #c6b5eb;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin: 25px 12px 12px;
+}
+
+.sidebar a {
+    display: block;
+    text-decoration: none;
+    color: #e8ddff;
+    padding: 13px 14px;
+    border-radius: 10px;
+    margin: 5px 0;
+    transition: .3s;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: rgba(255,255,255,.18);
+    color: white;
+    transform: translateX(5px);
+}
+
+/* MAIN */
+.main {
+    margin-left: 250px;
+    width: calc(100% - 250px);
+    padding: 30px 35px;
+}
+
+/* HEADER */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    font-size: 27px;
+}
+
+.header p {
+    color: #77718a;
+    font-size: 14px;
+    margin-top: 7px;
+}
+
+.profile {
+    width: 45px;
+    height: 45px;
+    background: linear-gradient(135deg, #7045d8, #b18aff);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+/* WELCOME BANNER */
+.banner {
+    background: linear-gradient(120deg, #5934aa, #9167e9);
+    padding: 32px;
+    border-radius: 18px;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    animation: slideUp .8s ease;
+}
+
+.banner h2 {
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+.banner p {
+    color: #eee5ff;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+.banner-icon {
+    font-size: 65px;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-13px); }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* SEARCH */
+.search-box {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 14px 18px;
+    border: 1px solid #e4def1;
+    border-radius: 10px;
+    outline: none;
+    font-size: 14px;
+}
+
+.search-box input:focus {
+    border-color: #7045d8;
+    box-shadow: 0 0 0 3px #7045d81a;
+}
+
+/* STATISTICS */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background: white;
+    padding: 22px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(53,32,95,.06);
+    transition: .3s;
+    animation: slideUp .8s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px rgba(112,69,216,.12);
+}
+
+.stat-card .icon {
+    font-size: 26px;
+    margin-bottom: 12px;
+}
+
+.stat-card h2 {
+    color: #7045d8;
+    font-size: 27px;
+}
+
+.stat-card p {
+    color: #77718a;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+/* SECTION */
+.section {
+    background: white;
+    padding: 25px;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px rgba(53,32,95,.06);
+    margin-bottom: 25px;
+    animation: slideUp .8s ease;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.section-heading h2 {
+    font-size: 20px;
+}
+
+.view-all {
+    text-decoration: none;
+    color: #7045d8;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.view-all:hover {
+    text-decoration: underline;
+}
+
+/* QUICK ACTIONS */
+.quick-actions {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.action-card {
+    text-decoration: none;
+    color: #302747;
+    background: #faf8ff;
+    border: 1px solid #eeeaf5;
+    border-radius: 13px;
+    padding: 20px 12px;
+    text-align: center;
+    transition: .3s;
+}
+
+.action-card:hover {
+    background: #f0eaff;
+    border-color: #c9b6f5;
+    transform: translateY(-5px);
+}
+
+.action-card .action-icon {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.action-card h3 {
+    font-size: 14px;
+}
+
+.action-card p {
+    font-size: 11px;
+    color: #77718a;
+    margin-top: 6px;
+}
+
+/* RECENT NOTES */
+.notes-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 17px;
+}
+
+.note-card {
+    border: 1px solid #eeeaf5;
+    border-radius: 13px;
+    padding: 18px;
+    transition: .3s;
+}
+
+.note-card:hover {
+    transform: translateY(-5px);
+    border-color: #c9b6f5;
+    box-shadow: 0 8px 20px #7045d815;
+}
+
+.note-icon {
+    width: 45px;
+    height: 45px;
+    background: #f0eaff;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    font-size: 24px;
+    margin-bottom: 14px;
+}
+
+.note-card h3 {
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+.note-card p {
+    color: #77718a;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.note-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 15px;
+}
+
+.note-type {
+    color: #7045d8;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.download-btn {
+    background: #7045d8;
+    color: white;
+    text-decoration: none;
+    padding: 8px 12px;
+    border-radius: 7px;
+    font-size: 11px;
+    transition: .3s;
+}
+
+.download-btn:hover {
+    background: #5630b5;
+}
+
+/* FOOTER */
+.footer {
+    text-align: center;
+    color: #9991a9;
+    font-size: 12px;
+    padding: 20px;
+}
+
+/* RESPONSIVE */
+@media(max-width: 1100px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .quick-actions {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .notes-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 650px) {
+    .container {
+        display: block;
+    }
+
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+        padding: 15px;
+    }
+
+    .logo {
+        margin: 5px 10px 15px;
+    }
+
+    .sidebar a {
+        display: inline-block;
+        padding: 9px;
+        font-size: 12px;
+    }
+
+    .menu-title {
+        display: none;
+    }
+
+    .main {
+        margin: 0;
+        width: 100%;
+        padding: 20px 14px;
+    }
+
+    .banner {
+        padding: 22px;
+    }
+
+    .banner h2 {
+        font-size: 21px;
+    }
+
+    .banner-icon {
+        font-size: 40px;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .quick-actions,
+    .notes-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">📚 Notes<span>Hub</span></div>
+
+        <div class="menu-title">MAIN MENU</div>
+
+        <a href="dashboard.html" class="active">🏠 Dashboard</a>
+        <a href="browse-notes.html">🔍 Browse Notes</a>
+        <a href="explore-notes.html">🌎 Explore Notes</a>
+        <a href="upload-notes.html">📤 Upload Notes</a>
+
+        <div class="menu-title">MY LIBRARY</div>
+
+        <a href="my-uploads.html">📁 My Uploads</a>
+        <a href="my-downloads.html">⬇️ My Downloads</a>
+        <a href="bookmarks.html">❤️ Bookmarks</a>
+
+        <div class="menu-title">ACCOUNT</div>
+
+        <a href="homepage.html">🚪 Logout</a>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+        <!-- HEADER -->
+        <header class="header">
+            <div>
+                <h1>Student Dashboard</h1>
+                <p>Welcome back! Continue your learning journey.</p>
+            </div>
+
+            <div class="profile">S</div>
+        </header>
+
+        <!-- WELCOME BANNER -->
+        <section class="banner">
+            <div>
+                <h2>Hello, Student! 👋</h2>
+                <p>
+                    Welcome to NotesHub. Discover study materials,
+                    share your knowledge and learn together with
+                    your college community.
+                </p>
+            </div>
+
+            <div class="banner-icon">📚</div>
+        </section>
+
+        <!-- SEARCH -->
+        <div class="search-box">
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="🔍 Search notes, subjects, departments..."
+            >
+        </div>
+
+        <!-- STATISTICS -->
+        <section class="stats">
+
+            <div class="stat-card">
+                <div class="icon">📚</div>
+                <h2>120</h2>
+                <p>Available Notes</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="icon">📤</div>
+                <h2>12</h2>
+                <p>My Uploaded Notes</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="icon">⬇️</div>
+                <h2>28</h2>
+                <p>My Downloads</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="icon">❤️</div>
+                <h2>8</h2>
+                <p>My Bookmarks</p>
+            </div>
+
+        </section>
+
+        <!-- QUICK ACTIONS -->
+        <section class="section">
+
+            <div class="section-heading">
+                <h2>⚡ Quick Actions</h2>
+            </div>
+
+            <div class="quick-actions">
+
+                <a href="browse-notes.html" class="action-card">
+                    <div class="action-icon">🔍</div>
+                    <h3>Browse Notes</h3>
+                    <p>Find study materials</p>
+                </a>
+
+                <a href="explore-notes.html" class="action-card">
+                    <div class="action-icon">🌎</div>
+                    <h3>Explore Notes</h3>
+                    <p>Discover new resources</p>
+                </a>
+
+                <a href="upload-notes.html" class="action-card">
+                    <div class="action-icon">📤</div>
+                    <h3>Upload Notes</h3>
+                    <p>Share your knowledge</p>
+                </a>
+
+                <a href="my-downloads.html" class="action-card">
+                    <div class="action-icon">⬇️</div>
+                    <h3>My Downloads</h3>
+                    <p>Access saved files</p>
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- RECENT NOTES -->
+        <section class="section">
+
+            <div class="section-heading">
+                <h2>📖 Recently Added Notes</h2>
+                <a href="browse-notes.html" class="view-all">View All →</a>
+            </div>
+
+            <div class="notes-grid" id="notesGrid">
+
+                <div class="note-card">
+                    <div class="note-icon">📕</div>
+                    <h3>Data Structures Notes</h3>
+                    <p>Computer Science · Semester 3</p>
+                    <p>Complete notes covering arrays, stacks, queues and trees.</p>
+
+                    <div class="note-bottom">
+                        <span class="note-type">PDF · 2.4 MB</span>
+                        <a href="files/data-structures.pdf"
+                           download class="download-btn">⬇ Download</a>
+                    </div>
+                </div>
+
+                <div class="note-card">
+                    <div class="note-icon">📘</div>
+                    <h3>Database Management</h3>
+                    <p>Computer Science · Semester 4</p>
+                    <p>Important concepts, SQL queries and database design.</p>
+
+                    <div class="note-bottom">
+                        <span class="note-type">PDF · 3.1 MB</span>
+                        <a href="files/database-management.pdf"
+                           download class="download-btn">⬇ Download</a>
+                    </div>
+                </div>
+
+                <div class="note-card">
+                    <div class="note-icon">📊</div>
+                    <h3>Digital Electronics</h3>
+                    <p>Electronics · Semester 3</p>
+                    <p>Logic gates, Boolean algebra and digital circuits.</p>
+
+                    <div class="note-bottom">
+                        <span class="note-type">PPT · 5.2 MB</span>
+                        <a href="files/digital-electronics.ppt"
+                           download class="download-btn">⬇ Download</a>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <div class="footer">
+            © 2026 NotesHub | Learn, Share and Grow Together 💜
+        </div>
+
+    </main>
+
+</div>
+
+<script>
+// Search recent notes
+const searchInput = document.getElementById("searchInput");
+const noteCards = document.querySelectorAll(".note-card");
+
+searchInput.addEventListener("input", function() {
+
+    const search = this.value.toLowerCase();
+
+    noteCards.forEach(card => {
+
+        const content = card.innerText.toLowerCase();
+
+        card.style.display =
+            content.includes(search) ? "block" : "none";
+
+    });
+
+});
+</script>
+
+</body>
+</html>

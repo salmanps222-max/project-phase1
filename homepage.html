@@ -1,0 +1,492 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notes Hub - Share Learn Grow</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #faf9ff;
+            color: #17164b;
+        }
+
+        /* Navbar */
+        header {
+            width: 100%;
+            padding: 20px 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: white;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 3px 15px rgba(80, 50, 150, 0.08);
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: 800;
+            color: #25118e;
+        }
+
+        .logo span {
+            color: #7545ed;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #211d50;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #7041e8;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn {
+            padding: 11px 25px;
+            border-radius: 30px;
+            border: 2px solid #6038db;
+            background: transparent;
+            color: #6038db;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #6038db;
+            color: white;
+        }
+
+        .btn-primary {
+            background: linear-gradient(120deg, #6038db, #8254ef);
+            color: white;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background: #4320b2;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 620px;
+            padding: 70px 6%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            background: linear-gradient(120deg, #ffffff, #eee8ff);
+        }
+
+        .hero-content {
+            flex: 1;
+        }
+
+        .tagline {
+            display: inline-block;
+            padding: 10px 22px;
+            border-radius: 30px;
+            background: #e9ddff;
+            color: #5830ce;
+            font-weight: 600;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 {
+            font-size: clamp(40px, 5vw, 65px);
+            line-height: 1.2;
+            font-weight: 800;
+            margin-bottom: 22px;
+        }
+
+        .hero h1 span {
+            color: #6840e7;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #514e7b;
+            line-height: 1.8;
+            max-width: 550px;
+            margin-bottom: 30px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .hero-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-image img {
+            width: 100%;
+            max-width: 600px;
+            border-radius: 25px;
+            object-fit: contain;
+        }
+
+        .illustration {
+            font-size: 150px;
+            text-align: center;
+            filter: drop-shadow(0 15px 15px #b9a4ed);
+        }
+
+        /* Features */
+        .features {
+            padding: 70px 6%;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 35px;
+            margin-bottom: 12px;
+        }
+
+        .section-description {
+            color: #77738e;
+            margin-bottom: 45px;
+        }
+
+        .feature-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 35px 20px;
+            border-radius: 22px;
+            box-shadow: 0 8px 25px rgba(90, 60, 160, 0.09);
+            transition: 0.3s;
+            border: 1px solid #eee8ff;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(90, 60, 160, 0.16);
+        }
+
+        .feature-icon {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 12px;
+            color: #28166e;
+        }
+
+        .feature-card p {
+            color: #77738e;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        /* About */
+        .about {
+            padding: 75px 8%;
+            background: #eee9ff;
+            text-align: center;
+        }
+
+        .about h2 {
+            font-size: 35px;
+            margin-bottom: 20px;
+        }
+
+        .about p {
+            max-width: 750px;
+            margin: auto;
+            line-height: 1.9;
+            color: #555078;
+        }
+
+        /* Call to action */
+        .cta {
+            margin: 65px 6%;
+            padding: 55px 25px;
+            text-align: center;
+            background: linear-gradient(120deg, #5630c8, #8b60f3);
+            border-radius: 25px;
+            color: white;
+        }
+
+        .cta h2 {
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .cta p {
+            margin-bottom: 25px;
+        }
+
+        .cta .btn {
+            background: white;
+            color: #6038db;
+            border: none;
+        }
+
+        /* Footer */
+        footer {
+            background: #171343;
+            color: white;
+            text-align: center;
+            padding: 30px 15px;
+        }
+
+        footer p {
+            font-size: 14px;
+            color: #d5cef5;
+        }
+
+        /* Responsive */
+        @media(max-width: 900px) {
+            nav {
+                gap: 12px;
+            }
+
+            .feature-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+        }
+
+        @media(max-width: 600px) {
+            header {
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            nav {
+                width: 100%;
+                justify-content: center;
+                flex-wrap: wrap;
+                font-size: 13px;
+            }
+
+            .nav-buttons {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .feature-container {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                padding: 50px 6%;
+            }
+
+            .hero h1 {
+                font-size: 40px;
+            }
+
+            .section-title {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <div class="logo">🎓 Notes <span>Hub</span></div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#features">Features</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="nav-buttons">
+            <a href="login.html" class="btn">Login</a>
+            <a href="register.html" class="btn btn-primary">Register</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+            <div class="tagline">📚 Share • Learn • Grow</div>
+
+            <h1>
+                Share. Learn.<br>
+                <span>Grow Together.</span>
+            </h1>
+
+            <p>
+                Welcome to Notes Hub – Your college notes sharing
+                platform. Upload, download and explore previous
+                study notes easily. Learn together and help
+                each other succeed!
+            </p>
+
+            <div class="hero-buttons">
+                <a href="login.html" class="btn btn-primary">
+                    ☁ Upload Notes →
+                </a>
+
+                <a href="browse-notes.html" class="btn">
+                    ⬇ Browse Notes
+                </a>
+            </div>
+        </div>
+
+        <div class="hero-image">
+            <!-- Replace this illustration with your generated homepage image -->
+            <div class="illustration">🎓📚💻</div>
+        </div>
+
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+
+        <h2 class="section-title">What We Offer</h2>
+
+        <p class="section-description">
+            Everything students need in one place.
+        </p>
+
+        <div class="feature-container">
+
+            <div class="feature-card">
+                <div class="feature-icon">☁️</div>
+                <h3>Upload Notes</h3>
+                <p>
+                    Share your study materials and notes
+                    with your college community.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📥</div>
+                <h3>Download Notes</h3>
+                <p>
+                    Access previous notes and download
+                    study materials anytime.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">👨‍🎓</div>
+                <h3>Student Community</h3>
+                <p>
+                    Help other students and learn
+                    together through sharing.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🔒</div>
+                <h3>Safe & Secure</h3>
+                <p>
+                    A simple platform for managing
+                    and accessing study resources.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+
+        <h2>About Notes Hub</h2>
+
+        <p>
+            Notes Hub is a student-friendly platform designed
+            to make sharing and accessing academic notes easier.
+            Students can upload their previous year notes,
+            subject materials, assignments and study resources.
+            Our goal is to create a collaborative learning
+            environment where every student can learn and grow.
+        </p>
+
+    </section>
+
+    <!-- Call to Action -->
+    <section class="cta">
+
+        <h2>Start Sharing Your Knowledge!</h2>
+
+        <p>
+            Join Notes Hub and make learning easier
+            with your college friends.
+        </p>
+
+        <a href="register.html" class="btn">
+            Get Started →
+        </a>
+
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+
+        <h3>🎓 Notes Hub</h3>
+
+        <p>
+            Share Knowledge. Learn Together. Grow Together.
+        </p>
+
+        <p style="margin-top:15px;">
+            © 2026 Notes Hub. All Rights Reserved.
+        </p>
+
+    </footer>
+
+</body>
+</html>

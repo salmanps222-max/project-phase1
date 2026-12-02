@@ -1,0 +1,527 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notes Hub | Register</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(-45deg, #ffffff, #eee8ff, #dfd4ff, #faf8ff);
+    background-size: 400% 400%;
+    animation: gradient 12s ease infinite;
+    overflow-x: hidden;
+}
+
+@keyframes gradient {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+/* Floating circles */
+.circle {
+    position: fixed;
+    border-radius: 50%;
+    background: rgba(125, 82, 235, 0.13);
+    animation: float 6s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.circle.one {
+    width: 200px;
+    height: 200px;
+    top: 5%;
+    left: -70px;
+}
+
+.circle.two {
+    width: 170px;
+    height: 170px;
+    bottom: 5%;
+    right: -50px;
+    animation-delay: 2s;
+}
+
+@keyframes float {
+    0%,100% {transform: translateY(0);}
+    50% {transform: translateY(-30px);}
+}
+
+/* Main layout */
+.container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 50px;
+    padding: 40px 6%;
+    position: relative;
+    z-index: 1;
+}
+
+/* Left section */
+.left-section {
+    flex: 1;
+    max-width: 550px;
+    animation: slideLeft 1s ease;
+}
+
+.logo {
+    font-size: 32px;
+    font-weight: 800;
+    color: #25118e;
+    margin-bottom: 55px;
+}
+
+.logo span {
+    color: #7445eb;
+}
+
+.left-section h1 {
+    font-size: clamp(38px, 5vw, 60px);
+    line-height: 1.2;
+    color: #171343;
+    margin-bottom: 20px;
+}
+
+.left-section h1 span {
+    color: #7040e7;
+}
+
+.left-section p {
+    color: #555078;
+    font-size: 17px;
+    line-height: 1.8;
+    max-width: 450px;
+}
+
+.student-image {
+    margin-top: 25px;
+    text-align: center;
+    animation: floating 3s ease-in-out infinite;
+}
+
+.student-image img {
+    width: 100%;
+    max-width: 380px;
+    object-fit: contain;
+}
+
+.student-image span {
+    font-size: 120px;
+}
+
+@keyframes floating {
+    0%,100% {transform: translateY(0);}
+    50% {transform: translateY(-18px);}
+}
+
+/* Registration card */
+.register-card {
+    width: 100%;
+    max-width: 500px;
+    background: rgba(255,255,255,0.96);
+    padding: 35px 38px;
+    border-radius: 28px;
+    box-shadow: 0 20px 60px rgba(85,48,180,0.16);
+    border: 1px solid #eee8ff;
+    animation: slideRight 1s ease;
+}
+
+@keyframes slideLeft {
+    from {opacity: 0; transform: translateX(-60px);}
+    to {opacity: 1; transform: translateX(0);}
+}
+
+@keyframes slideRight {
+    from {opacity: 0; transform: translateX(60px);}
+    to {opacity: 1; transform: translateX(0);}
+}
+
+.register-icon {
+    width: 75px;
+    height: 75px;
+    border-radius: 50%;
+    background: #eee7ff;
+    color: #6338df;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    margin: 0 auto 10px;
+}
+
+.register-card h2 {
+    text-align: center;
+    font-size: 32px;
+    color: #171343;
+}
+
+.subtitle {
+    text-align: center;
+    color: #77738e;
+    font-size: 13px;
+    margin: 8px 0 22px;
+}
+
+/* Input fields */
+.input-box {
+    position: relative;
+    margin-bottom: 15px;
+}
+
+.input-box input,
+.input-box select {
+    width: 100%;
+    padding: 13px 45px;
+    border: 1.5px solid #d9cffb;
+    border-radius: 12px;
+    outline: none;
+    font-size: 14px;
+    color: #29205c;
+    background: white;
+    transition: 0.3s;
+}
+
+.input-box input:focus,
+.input-box select:focus {
+    border-color: #7040e7;
+    box-shadow: 0 0 12px rgba(112,64,231,0.13);
+}
+
+.input-box i {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #5130bd;
+}
+
+.input-box .toggle-password {
+    left: auto;
+    right: 16px;
+    cursor: pointer;
+}
+
+/* Terms */
+.terms {
+    display: flex;
+    gap: 9px;
+    align-items: flex-start;
+    font-size: 12px;
+    color: #555078;
+    margin: 18px 0;
+    line-height: 1.6;
+}
+
+.terms input {
+    margin-top: 4px;
+    accent-color: #6338df;
+}
+
+.terms a {
+    color: #6038db;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* Register button */
+.register-btn {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(120deg, #5730ce, #8051f0);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.register-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 25px rgba(91,51,207,0.3);
+}
+
+.login-link {
+    text-align: center;
+    font-size: 13px;
+    margin-top: 20px;
+    color: #555078;
+}
+
+.login-link a {
+    color: #6038db;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.login-link a:hover {
+    text-decoration: underline;
+}
+
+.message {
+    text-align: center;
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+/* Responsive */
+@media(max-width: 900px) {
+    .container {
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .left-section {
+        text-align: center;
+    }
+
+    .left-section p {
+        margin: auto;
+    }
+
+    .logo {
+        margin-bottom: 25px;
+    }
+
+    .student-image span {
+        font-size: 75px;
+    }
+}
+
+@media(max-width: 500px) {
+    .container {
+        padding: 25px 15px;
+    }
+
+    .register-card {
+        padding: 30px 20px;
+    }
+
+    .left-section h1 {
+        font-size: 38px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="circle one"></div>
+<div class="circle two"></div>
+
+<div class="container">
+
+    <!-- Left side -->
+    <div class="left-section">
+
+        <div class="logo">
+            <i class="fas fa-graduation-cap"></i>
+            Notes <span>Hub</span>
+        </div>
+
+        <h1>Join Our <span>Learning Community!</span></h1>
+
+        <p>
+            Create your Notes Hub account and become
+            part of a community where students share
+            knowledge, exchange notes and grow together.
+        </p>
+
+        <div class="student-image">
+            <img src="images/register.png"
+                 alt="Student registration illustration"
+                 onerror="this.style.display='none';">
+            <span id="fallback">👩‍🎓📚💻</span>
+        </div>
+
+    </div>
+
+    <!-- Registration form -->
+    <div class="register-card">
+
+        <div class="register-icon">
+            <i class="fas fa-user-plus"></i>
+        </div>
+
+        <h2>Create Account</h2>
+
+        <p class="subtitle">
+            Register to access your college notes
+        </p>
+
+        <form id="registerForm">
+
+            <div class="input-box">
+                <i class="fas fa-user"></i>
+                <input type="text"
+                       id="fullname"
+                       placeholder="Full Name"
+                       required>
+            </div>
+
+            <div class="input-box">
+                <i class="fas fa-envelope"></i>
+                <input type="email"
+                       id="email"
+                       placeholder="Email Address"
+                       required>
+            </div>
+
+            <div class="input-box">
+                <i class="fas fa-university"></i>
+                <input type="text"
+                       id="college"
+                       placeholder="College Name"
+                       required>
+            </div>
+
+            <div class="input-box">
+                <i class="fas fa-id-card"></i>
+                <input type="text"
+                       id="studentId"
+                       placeholder="Student ID"
+                       required>
+            </div>
+
+            <div class="input-box">
+                <i class="fas fa-book"></i>
+                <select id="department" required>
+                    <option value="">Select Department</option>
+                    <option>Computer Science</option>
+                    <option>Information Technology</option>
+                    <option>Electronics</option>
+                    <option>Mechanical Engineering</option>
+                    <option>Civil Engineering</option>
+                    <option>Electrical Engineering</option>
+                    <option>Commerce</option>
+                    <option>Other</option>
+                </select>
+            </div>
+
+            <div class="input-box">
+                <i class="fas fa-lock"></i>
+                <input type="password"
+                       id="password"
+                       placeholder="Password"
+                       minlength="8"
+                       required>
+                <i class="fas fa-eye toggle-password"
+                   data-target="password"></i>
+            </div>
+
+            <div class="input-box">
+                <i class="fas fa-lock"></i>
+                <input type="password"
+                       id="confirmPassword"
+                       placeholder="Confirm Password"
+                       required>
+                <i class="fas fa-eye toggle-password"
+                   data-target="confirmPassword"></i>
+            </div>
+
+            <label class="terms">
+                <input type="checkbox" id="terms" required>
+                <span>
+                    I agree to the
+                    <a href="#">Terms & Conditions</a>
+                    and Privacy Policy.
+                </span>
+            </label>
+
+            <button type="submit" class="register-btn">
+                <i class="fas fa-user-plus"></i>
+                Create Account
+            </button>
+
+            <p class="message" id="message"></p>
+
+        </form>
+
+        <div class="login-link">
+            Already have an account?
+            <a href="login.html">Login</a>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+// Show / hide password
+document.querySelectorAll(".toggle-password").forEach(icon => {
+
+    icon.addEventListener("click", function() {
+
+        const input = document.getElementById(this.dataset.target);
+
+        if(input.type === "password") {
+            input.type = "text";
+            this.classList.replace("fa-eye", "fa-eye-slash");
+        } else {
+            input.type = "password";
+            this.classList.replace("fa-eye-slash", "fa-eye");
+        }
+
+    });
+
+});
+
+// Illustration fallback
+const registerImage = document.querySelector(".student-image img");
+const fallback = document.getElementById("fallback");
+
+if(registerImage.complete && registerImage.naturalWidth > 0) {
+    fallback.style.display = "none";
+}
+
+registerImage.addEventListener("load", () => {
+    fallback.style.display = "none";
+});
+
+// Registration form validation
+document.getElementById("registerForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const password = document.getElementById("password").value;
+    const confirmPassword = document.getElementById("confirmPassword").value;
+    const message = document.getElementById("message");
+
+    if(password.length < 8) {
+        message.style.color = "red";
+        message.textContent = "Password must contain at least 8 characters.";
+        return;
+    }
+
+    if(password !== confirmPassword) {
+        message.style.color = "red";
+        message.textContent = "Passwords do not match!";
+        return;
+    }
+
+    message.style.color = "#7040e7";
+    message.textContent = "Registration form validated! Connect your backend to create the account.";
+
+});
+
+</script>
+
+</body>
+</html>

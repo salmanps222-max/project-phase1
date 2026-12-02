@@ -1,0 +1,476 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notes Hub | Login</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(-45deg, #ffffff, #eee8ff, #dfd4ff, #faf8ff);
+    background-size: 400% 400%;
+    animation: gradient 12s ease infinite;
+    overflow-x: hidden;
+}
+
+@keyframes gradient {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+/* Floating background circles */
+.circle {
+    position: fixed;
+    border-radius: 50%;
+    background: rgba(125, 82, 235, 0.12);
+    animation: float 6s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.circle.one {
+    width: 220px;
+    height: 220px;
+    top: 5%;
+    left: -80px;
+}
+
+.circle.two {
+    width: 160px;
+    height: 160px;
+    bottom: 5%;
+    right: -50px;
+    animation-delay: 2s;
+}
+
+@keyframes float {
+    0%,100% {transform: translateY(0);}
+    50% {transform: translateY(-30px);}
+}
+
+/* Main container */
+.container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 6%;
+    gap: 60px;
+    position: relative;
+    z-index: 1;
+}
+
+/* Left section */
+.left-section {
+    flex: 1;
+    max-width: 600px;
+    animation: slideLeft 1s ease;
+}
+
+.logo {
+    font-size: 32px;
+    font-weight: 800;
+    color: #25118e;
+    margin-bottom: 55px;
+}
+
+.logo span {
+    color: #7445eb;
+}
+
+.logo i {
+    margin-right: 8px;
+}
+
+.left-section h1 {
+    font-size: clamp(38px, 5vw, 65px);
+    line-height: 1.2;
+    color: #171343;
+    margin-bottom: 20px;
+}
+
+.left-section h1 span {
+    color: #7040e7;
+}
+
+.left-section p {
+    color: #555078;
+    font-size: 17px;
+    line-height: 1.8;
+    max-width: 470px;
+}
+
+.student-image {
+    margin-top: 30px;
+    font-size: 115px;
+    text-align: center;
+    animation: floating 3s ease-in-out infinite;
+}
+
+.student-image img {
+    width: 100%;
+    max-width: 400px;
+    object-fit: contain;
+}
+
+@keyframes floating {
+    0%,100% {transform: translateY(0);}
+    50% {transform: translateY(-18px);}
+}
+
+/* Login card */
+.login-card {
+    width: 100%;
+    max-width: 490px;
+    background: rgba(255,255,255,0.95);
+    padding: 45px 40px;
+    border-radius: 28px;
+    box-shadow: 0 20px 60px rgba(85, 48, 180, 0.16);
+    animation: slideRight 1s ease;
+    border: 1px solid #eee8ff;
+}
+
+@keyframes slideLeft {
+    from {opacity: 0; transform: translateX(-60px);}
+    to {opacity: 1; transform: translateX(0);}
+}
+
+@keyframes slideRight {
+    from {opacity: 0; transform: translateX(60px);}
+    to {opacity: 1; transform: translateX(0);}
+}
+
+.lock-icon {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: #eee7ff;
+    color: #6338df;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 38px;
+    margin: 0 auto 15px;
+}
+
+.login-card h2 {
+    text-align: center;
+    font-size: 35px;
+    color: #171343;
+}
+
+.subtitle {
+    text-align: center;
+    color: #77738e;
+    font-size: 14px;
+    margin: 10px 0 30px;
+}
+
+/* Input fields */
+.input-box {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.input-box input {
+    width: 100%;
+    padding: 16px 48px;
+    border: 1.5px solid #d9cffb;
+    border-radius: 14px;
+    outline: none;
+    font-size: 15px;
+    color: #29205c;
+    transition: 0.3s;
+    background: #fff;
+}
+
+.input-box input:focus {
+    border-color: #7040e7;
+    box-shadow: 0 0 12px rgba(112,64,231,0.13);
+}
+
+.input-box i {
+    position: absolute;
+    left: 17px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #5130bd;
+}
+
+.input-box .toggle-password {
+    left: auto;
+    right: 17px;
+    cursor: pointer;
+}
+
+/* Remember and forgot */
+.options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    margin: 5px 0 25px;
+    gap: 10px;
+}
+
+.remember {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.remember input {
+    accent-color: #6338df;
+}
+
+.options a, .register-link a {
+    color: #6038db;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.options a:hover, .register-link a:hover {
+    text-decoration: underline;
+}
+
+/* Login button */
+.login-btn {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(120deg, #5730ce, #8051f0);
+    color: white;
+    border: none;
+    border-radius: 14px;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.login-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 25px rgba(91, 51, 207, 0.3);
+}
+
+/* Register */
+.register-link {
+    text-align: center;
+    font-size: 14px;
+    margin-top: 25px;
+    color: #555078;
+}
+
+/* Message */
+.message {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 13px;
+    color: #c0392b;
+    min-height: 20px;
+}
+
+/* Responsive */
+@media(max-width: 900px) {
+    .container {
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .left-section {
+        text-align: center;
+    }
+
+    .left-section p {
+        margin: auto;
+    }
+
+    .logo {
+        margin-bottom: 25px;
+    }
+
+    .student-image {
+        font-size: 75px;
+        margin-top: 10px;
+    }
+}
+
+@media(max-width: 500px) {
+    .container {
+        padding: 25px 15px;
+    }
+
+    .login-card {
+        padding: 35px 22px;
+    }
+
+    .left-section h1 {
+        font-size: 38px;
+    }
+
+    .options {
+        font-size: 11px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="circle one"></div>
+<div class="circle two"></div>
+
+<div class="container">
+
+    <!-- Left section -->
+    <div class="left-section">
+
+        <div class="logo">
+            <i class="fas fa-graduation-cap"></i>
+            Notes <span>Hub</span>
+        </div>
+
+        <h1>Welcome <span>Back!</span></h1>
+
+        <p>
+            Login to your account and continue sharing
+            and accessing college notes. Learn together
+            and make your studies easier!
+        </p>
+
+        <div class="student-image">
+            <!-- Replace emoji with your generated login illustration -->
+            <img src="images/login.png"
+                 alt="Student studying with laptop and books"
+                 onerror="this.style.display='none';">
+            <span id="fallback">🎓📚💻</span>
+        </div>
+
+    </div>
+
+    <!-- Login form -->
+    <div class="login-card">
+
+        <div class="lock-icon">
+            <i class="fas fa-lock"></i>
+        </div>
+
+        <h2>Login</h2>
+
+        <p class="subtitle">
+            Enter your credentials to access your account
+        </p>
+
+        <form id="loginForm">
+
+            <div class="input-box">
+                <i class="fas fa-envelope"></i>
+                <input type="email"
+                       id="email"
+                       placeholder="Email Address"
+                       required>
+            </div>
+
+            <div class="input-box">
+                <i class="fas fa-lock"></i>
+                <input type="password"
+                       id="password"
+                       placeholder="Password"
+                       required>
+
+                <i class="fas fa-eye toggle-password"
+                   id="togglePassword"></i>
+            </div>
+
+            <div class="options">
+
+                <label class="remember">
+                    <input type="checkbox">
+                    Remember Me
+                </label>
+
+                <a href="forgot-password.html">
+                    Forgot Password?
+                </a>
+
+            </div>
+
+            <button type="submit" class="login-btn">
+                <i class="fas fa-sign-in-alt"></i>
+                Login
+            </button>
+
+            <p class="message" id="message"></p>
+
+        </form>
+
+        <div class="register-link">
+            Don't have an account?
+            <a href="register.html">Register</a>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+// Show and hide password
+const togglePassword = document.getElementById("togglePassword");
+const password = document.getElementById("password");
+
+togglePassword.addEventListener("click", function() {
+
+    if(password.type === "password") {
+        password.type = "text";
+        this.classList.replace("fa-eye", "fa-eye-slash");
+    } else {
+        password.type = "password";
+        this.classList.replace("fa-eye-slash", "fa-eye");
+    }
+
+});
+
+// Illustration fallback
+const loginImage = document.querySelector(".student-image img");
+const fallback = document.getElementById("fallback");
+
+if(loginImage.complete && loginImage.naturalWidth > 0) {
+    fallback.style.display = "none";
+}
+
+loginImage.addEventListener("load", () => {
+    fallback.style.display = "none";
+});
+
+// Demo login form
+document.getElementById("loginForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const email = document.getElementById("email").value;
+    const pass = document.getElementById("password").value;
+    const message = document.getElementById("message");
+
+    if(email && pass) {
+        message.style.color = "#c0392b";
+        message.textContent = "Login UI ready! Connect your backend to authenticate users.";
+    }
+
+});
+
+</script>
+
+</body>
+</html>
